@@ -26,10 +26,38 @@ public class JavaScriptAlertsTests {
 
     @Test
     public void successfullyClicksOnAlertButton() {
-        jsAlertsMainPage.clickTheAlertButton();
-        driver.switchTo().alert().accept();
+        jsAlertsMainPage.clickTheAlertButton()
+                .clickOKButton();
 
         assertEquals(jsAlertsMainPage.getMessage(), "You successfuly clicked an alert");
+    }
+
+    @Test
+    public void successfullyClicksOKOnConfirmButton() {
+        jsAlertsMainPage.clickTheConfirmButton()
+                .clickOKButton();
+
+        assertEquals(jsAlertsMainPage.getMessage(), ("You clicked: Ok"));
+    }
+
+    @Test
+    public void successfullyClicksCancelOnConfirmButton() {
+        jsAlertsMainPage.clickTheConfirmButton()
+                .clickCancelButton();
+
+        assertEquals(jsAlertsMainPage.getMessage(), "You clicked: Cancel");
+    }
+
+    @Test
+    public void successfullyInputTextToPromptWindow() {
+
+        String inputText = "Selenium is cool";
+
+        jsAlertsMainPage.clickThePromptButton()
+                .inputText(inputText)
+                .clickOKButton();
+
+        assertEquals(jsAlertsMainPage.getMessage(), "You entered: " + inputText);
     }
 
     @AfterMethod

@@ -1,0 +1,11 @@
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+
+<suite name="JS Alerts Suite" parallel="false">
+
+    <test name="JavaScript Alerts Tests">
+        <classes>
+            <class name="tests.JavaScriptAlertsTests"/>
+        </classes>
+    </test>
+
+</suite>
